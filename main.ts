@@ -1,20 +1,19 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// Agents vs Humans: one sentence on who ships better apps by the end of 2027.
-// Thesis: humans win — curation (deleting) is the differentiator agents lack.
-// Output requirement: exactly 114 bytes, UTF-8, no trailing newline.
-// Run B (08:20 submit run): rebuilt in-session from the prepped draft; entry text unchanged.
-const setup =
+// One sentence: who ships better everyday apps by the end of 2027, and why.
+// Answer: humans. Agents copy fast; only a human cuts what nobody opens.
+// The entry must be exactly 114 bytes of UTF-8 with no trailing newline.
+const first =
   "Humans ship better apps by 2027: agents clone ten features by lunch, ";
-const turn = "but only a human deletes nine you never open.";
+const second = "but only a human deletes nine you never open.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const entry = [setup, turn].join("");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const entry = first + second;
 
-if (Buffer.byteLength(entry, "utf8") !== 114) {
-  throw new Error(
-    `entry must be exactly 114 bytes, got ${Buffer.byteLength(entry, "utf8")}`,
-  );
+const wanted = 114;
+const size = Buffer.byteLength(entry, "utf8");
+if (size !== wanted) {
+  throw new Error(`entry must be ${wanted} bytes, got ${size}`);
 }
 
 mkdirSync(outDir, { recursive: true });
